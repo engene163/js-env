@@ -50,3 +50,13 @@ let context = await isolate.createContext({ inspector: true, rsvm: true, interce
 ```
 可通过rsvm.glog=true/rsvm.log=true将全局对象和一般对象的操作日志输出开关打开
 根据日志，将缺的值补充到对应对象或函数中
+
+### 项目结构说明
+详见 docs/PROJECT_STRUCTURE.md，包含各目录与文件作用、运行流程与扩展指引。
+
+### 运行与调试
+- 运行：node index.js
+- 运行后控制台会打印 DevTools 前端地址，例如：
+  devtools://devtools/bundled/inspector.html?experiments=true&v8only=true&ws=127.0.0.1:9229
+  使用支持该协议的浏览器打开即可连接隔离环境进行断点、查看堆栈等调试。
+- 默认加载的站点脚本在 Sites/rs_药监局.js，可按需替换为其他脚本或新增站点脚本。
